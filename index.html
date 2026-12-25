@@ -21,7 +21,7 @@
 <section id="history" class="hidden"><div class="card"><h2>ประวัติการตรวจ</h2><button id="exportHistory">ส่งออก CSV</button><div id="historyList"></div></div></section>
 <section id="reports" class="hidden"><div class="card"><h2>รายงาน / สำรองข้อมูล</h2><p class="muted">ข้อมูลเก็บในอุปกรณ์นี้ด้วย LocalStorage ไม่ซิงก์ข้ามเครื่อง</p><button id="backup">ดาวน์โหลดข้อมูลสำรอง</button><label>กู้คืนข้อมูล JSON</label><input id="restore" type="file" accept=".json,application/json"><div class="notice">ระบบรักษา Key เดิม: <code>dc_products</code>, <code>dc_history</code>, <code>bksc_active_v1</code> และไม่ลบ <code>bksc_active_v2</code></div></div></section>
 </main><footer>BK SureCheck · ข้อมูลเก็บในอุปกรณ์นี้ · ไม่ซิงก์ข้ามเครื่อง</footer>
-<script src=".xlsx.full.min.js"></script><script>
+<script src="./xlsx.full.min.js"></script><script>
 'use strict';
 const $=id=>document.getElementById(id), KEYS={products:'dc_products',history:'dc_history',active:'bksc_active_v1',legacy:'bksc_active_v2'};
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch{return d}};const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
